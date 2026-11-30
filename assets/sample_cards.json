@@ -1,0 +1,39 @@
+[
+  {
+    "title": "欢迎使用学习卡片（支持 HTML 渲染）",
+    "category": "使用指南",
+    "isImportant": true,
+    "content": "<p>本应用支持直接导入 <strong>JSON 文件</strong>，并完整渲染 <code>HTML</code> 复杂排版，满足公式、表格、代码、重点标注等需求。</p><ul><li><b>重点机制：</b>点击卡片上的星标，即可在左侧菜单<b>最顶层「重点窗口」</b>集中复习。</li><li><b>记住归档：</b>点击「记住了」自动归档到左侧菜单<b>最底部「已归档」</b>，保持当前学习列表清爽。</li><li><b>主题切换：</b>点击右上角调色板图标，在 <strong>10 种预制卡片样式</strong> 间即时切换。</li></ul>"
+  },
+  {
+    "title": "HTTP 状态码速查表",
+    "category": "计算机网络",
+    "isImportant": true,
+    "content": "<p>常见 HTTP 响应状态码分类与含义：</p><table><thead><tr><th>状态码</th><th>含义</th><th>常见场景</th></tr></thead><tbody><tr><td><code>200</code></td><td>OK</td><td>请求成功返回数据</td></tr><tr><td><code>301 / 302</code></td><td>重定向</td><td>永久 / 临时跳转</td></tr><tr><td><code>401 / 403</code></td><td>鉴权失败</td><td>未登录 / 无权限</td></tr><tr><td><code>404</code></td><td>Not Found</td><td>资源不存在</td></tr><tr><td><code>500 / 502</code></td><td>服务端错误</td><td>后端异常 / 网关错误</td></tr></tbody></table><blockquote>提示：4xx 通常是客户端请求问题，5xx 通常是服务端或上游代理问题。</blockquote>"
+  },
+  {
+    "title": "快速排序核心思想与复杂度",
+    "category": "数据结构与算法",
+    "isImportant": false,
+    "content": "<p>采用<strong>分治法（Divide and Conquer）</strong>：选取基准元素 <code>pivot</code>，将数组划分为小于和大于基准的两部分，再递归排序。</p><pre><code>void quickSort(List&lt;int&gt; a, int l, int r) {\n  if (l &gt;= r) return;\n  int p = partition(a, l, r);\n  quickSort(a, l, p - 1);\n  quickSort(a, p + 1, r);\n}</code></pre><ul><li>平均时间复杂度：<b>O(n log n)</b></li><li>最坏时间复杂度：<b>O(n²)</b>（数组已有序且选端点作基准）</li><li>空间复杂度：<b>O(log n)</b> 递归栈，原地不稳定排序</li></ul>"
+  },
+  {
+    "title": "英语高频词辨析：affect vs effect",
+    "category": "英语词汇",
+    "isImportant": false,
+    "content": "<h3>核心区别</h3><ul><li><b>affect</b>（动词为主）：表示「影响」。<br/>例：<i>Lack of sleep can <u>affect</u> your memory.</i></li><li><b>effect</b>（名词为主）：表示「效果、结果」。<br/>例：<i>The new policy had a positive <u>effect</u>.</i></li></ul><blockquote>记忆口诀：<b>A</b>ffect = <b>A</b>ction（动词），<b>E</b>ffect = <b>E</b>nd result（结果/名词）。</blockquote>"
+  },
+  {
+    "title": "Flutter 状态管理简明对比",
+    "category": "Flutter 开发",
+    "isImportant": false,
+    "content": "<p>不同规模项目常见状态管理选择：</p><ol><li><b>setState</b>：单页面局部状态，零依赖最直接。</li><li><b>ChangeNotifier + ListenableBuilder</b>：SDK 内置，适合中小型应用全局状态。</li><li><b>Riverpod / Bloc</b>：适合大型多人协作项目，便于单元测试和依赖注入。</li></ol>"
+  },
+  {
+    "title": "示例已归档卡片：Markdown 与 HTML 区别",
+    "category": "使用指南",
+    "isImportant": false,
+    "isMastered": true,
+    "content": "<p>当你完全掌握一张卡片后，点击<b>「记住了」</b>它就会来到最底部的归档区域。随时可以点击<b>「重新学习」</b>把它恢复回原分类。</p>"
+  }
+]
