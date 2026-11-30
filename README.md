@@ -1,0 +1,54 @@
+# 学习卡片 (Study Cards) - Flutter Android App
+
+一款基于 Flutter 开发的学习卡片 Android 应用，支持 JSON 导入、HTML 富文本渲染、10 套预制卡片主题、左侧分类快速定位、重点置顶窗口与记住归档机制，内置 GitHub Actions 一键云端编译 APK。
+
+## 核心功能
+
+1. **JSON 卡片导入与导出**
+   - 支持通过系统文件选择器直接导入本地 `.json` 文件，也支持直接粘贴 JSON 文本导入或手动新建/编辑卡片。
+   - 支持数组格式（`[{...}]`）、包装对象（`{"category": "...", "cards": [...]}`）以及单卡对象，并兼容中英文字段名（`title`/`标题`、`content`/`html`/`内容`、`category`/`分类`、`isImportant`/`重点`、`isMastered`/`归档`）。
+2. **10 套预制卡片主题样式**
+   - 极简白瓷、暖纸书签、深夜护眼、森林抹茶、樱花手账、海洋微风、复古牛皮纸、赛博霓虹、薰衣草梦境、落日琥珀。
+   - 右上角点击调色板图标即可实时切换并自动保存。
+3. **HTML 复杂排版渲染**
+   - 基于 `flutter_widget_from_html_core`，支持标题、列表、表格（`<table>`）、代码块（`<pre><code>`）、引用（`<blockquote>`）、高亮（`<mark>`）等 HTML 渲染，且样式自动适配当前主题的亮/暗配色。
+4. **分类管理与左侧菜单快速定位**
+   - 左侧抽屉菜单支持一键切换各主题分类，支持新建分类、长按重命名或删除分类，也支持单张卡片快速更换分类。
+5. **重点机制与记住归档机制**
+   - **重点窗口（左侧菜单最顶层）**：标星后的卡片集中展示在最顶层的「重点窗口」，并在各自所属分类列表中自动置顶。
+   - **记住了 / 归档（左侧菜单最底部）**：点击「记住了」后卡片自动归档到最底部的「已记住 / 归档」区域（支持撤销），随时可点击「重新学习」恢复。
+
+## 推送到 GitHub 自动编译 Android APK
+
+1. 在 GitHub 创建一个新仓库（Public 或 Private 均可）。
+2. 解压本项目压缩包，将文件夹内的所有内容（包含隐藏文件夹 `.github/`）推送到仓库的 `main` 分支：
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit: Flutter study cards app"
+   git branch -M main
+   git remote add origin https://github.com/<你的用户名>/<你的仓库名>.git
+   git push -u origin main
+   ```
+3. 打开 GitHub 仓库页面的 **Actions** 标签页，等待 `Build Android APK` 工作流运行完成（约 3~5 分钟）。
+4. 进入该次构建详情页，在底部的 **Artifacts** 区域下载 `study-cards-android-apk`，解压即可得到 `app-release.apk` 并安装到安卓手机。
+
+> **说明**：CI 会在构建时自动执行 `flutter create --platforms=android` 生成与当前 Flutter 稳定版完全匹配的 Android Gradle 工程，避免版本不兼容导致的编译失败。
+
+## 导入 JSON 文件格式示例
+
+```json
+[
+  {
+    "title": "TCP 三次握手",
+    "category": "计算机网络",
+    "isImportant": true,
+    "content": "<p>建立可靠连接的三个步骤：</p><ol><li>客户端发送 <code>SYN</code></li><li>服务端回复 <code>SYN + ACK</code></li><li>客户端发送 <code>ACK</code></li></ol><blockquote>核心目的：确认双方收发能力均正常。</blockquote>"
+  },
+  {
+    "title": "纯文本卡片示例",
+    "category": "英语词汇",
+    "content": "ephemeral (adj.) 短暂的、朝生暮死的\n例句：Fame in the internet age is often ephemeral."
+  }
+]
+```
