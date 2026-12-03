@@ -27,8 +27,6 @@ flutter:
 # 源图可用 `python3 tools/generate_app_icon.py` 复现。
 flutter_launcher_icons:
   android: true
-  ios: false
-  web: false
   image_path: "assets/icon/app_icon.png"
   adaptive_icon_background: "assets/icon/app_icon_background.png"
   adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
