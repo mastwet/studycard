@@ -8,7 +8,6 @@ import '../state/study_card_controller.dart';
 import '../widgets/card_dialogs.dart';
 import '../widgets/category_drawer.dart';
 import '../widgets/study_card_view.dart';
-import '../widgets/theme_picker_sheet.dart';
 import 'card_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -187,17 +186,6 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  void _openThemePicker() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) => ThemePickerSheet(
-        selectedThemeId: widget.controller.currentThemeId,
-        onSelectTheme: widget.controller.setTheme,
-      ),
-    );
-  }
-
   void _openImportMenu() {
     showModalBottomSheet<void>(
       context: context,
@@ -234,17 +222,6 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
             const Divider(height: 1),
-            ListTile(
-              leading: const Icon(Icons.auto_awesome_outlined),
-              title: const Text('导入内置示例卡片'),
-              subtitle: const Text('包含表格、代码块、重点高亮等 HTML 样例'),
-              onTap: () async {
-                Navigator.pop(context);
-                final count = await widget.controller.loadSampleCards();
-                if (!mounted) return;
-                _showSnackBar('已导入 $count 张示例卡片');
-              },
-            ),
             ListTile(
               leading: const Icon(Icons.copy_all_outlined),
               title: const Text('导出全部卡片 JSON（复制到剪贴板）'),
@@ -310,7 +287,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       Text(
-                        '${cards.length} 张 · ${theme.name}',
+                        '${cards.length} 张卡片',
                         style: TextStyle(
                           fontSize: 11.5,
                           color: theme.mutedColor,
@@ -343,11 +320,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 onPressed: () {
                   setState(() => _isDeckMode = !_isDeckMode);
                 },
-              ),
-              IconButton(
-                tooltip: '切换卡片主题（10套）',
-                icon: const Icon(Icons.palette_outlined),
-                onPressed: _openThemePicker,
               ),
               IconButton(
                 tooltip: '导入 / 导出',

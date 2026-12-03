@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/study_card.dart';
@@ -16,20 +15,16 @@ enum NavigationFilterType {
 class StudyCardController extends ChangeNotifier {
   static const _cardsStorageKey = 'study_cards_v1';
   static const _categoriesStorageKey = 'study_categories_v1';
-  static const _themeStorageKey = 'study_theme_id_v1';
-  static const _initializedKey = 'study_initialized_v1';
 
   List<StudyCard> _cards = [];
   List<String> _customCategories = [];
-  String _themeId = CardThemes.presets.first.id;
   NavigationFilterType _filterType = NavigationFilterType.allActive;
   String? _selectedCategory;
   String _searchQuery = '';
   bool _isLoading = true;
 
   List<StudyCard> get allCards => List.unmodifiable(_cards);
-  CardThemePreset get currentTheme => CardThemes.byId(_themeId);
-  String get currentThemeId => _themeId;
+  CardThemePreset get currentTheme => CardThemes.defaultTheme;
   NavigationFilterType get filterType => _filterType;
   String? get selectedCategory => _selectedCategory;
   String get searchQuery => _searchQuery;
@@ -121,21 +116,17 @@ class StudyCardController extends ChangeNotifier {
 
     try {
       final prefs = await SharedPreferences.getInstance();
-      _themeId = prefs.getString(_themeStorageKey) ?? CardThemes.presets.first.id;
       _customCategories =
           prefs.getStringList(_categoriesStorageKey) ?? <String>[];
 
+      // 首次启动保持空白列表，由空状态引导用户导入或新建卡片。
       final savedCardsJson = prefs.getString(_cardsStorageKey);
-      final initialized = prefs.getBool(_initializedKey) ?? false;
 
       if (savedCardsJson != null && savedCardsJson.isNotEmpty) {
         final decoded = jsonDecode(savedCardsJson) as List<dynamic>;
         _cards = decoded
             .map((e) => StudyCard.fromJson(Map<String, dynamic>.from(e as Map)))
             .toList();
-      } else if (!initialized) {
-        await loadSampleCards(persist: true);
-        await prefs.setBool(_initializedKey, true);
       }
     } catch (e) {
       debugPrint('Failed to load stored cards: $e');
@@ -143,17 +134,6 @@ class StudyCardController extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
-  }
-
-  Future<int> loadSampleCards({bool persist = true}) async {
-    final raw = await rootBundle.loadString('assets/sample_cards.json');
-    final parsed = StudyCard.parseJsonString(raw);
-    _cards = [...parsed, ..._cards];
-    if (persist) {
-      await _saveCards();
-    }
-    notifyListeners();
-    return parsed.length;
   }
 
   Future<void> _saveCards() async {
@@ -165,13 +145,6 @@ class StudyCardController extends ChangeNotifier {
   Future<void> _saveCategories() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_categoriesStorageKey, _customCategories);
-  }
-
-  Future<void> setTheme(String themeId) async {
-    _themeId = themeId;
-    notifyListeners();
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_themeStorageKey, themeId);
   }
 
   void selectFilter(NavigationFilterType type, {String? category}) {

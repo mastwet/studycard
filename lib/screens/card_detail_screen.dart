@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../state/study_card_controller.dart';
 import '../widgets/card_dialogs.dart';
 import '../widgets/study_card_view.dart';
-import '../widgets/theme_picker_sheet.dart';
 
 class CardDetailScreen extends StatefulWidget {
   final StudyCardController controller;
@@ -76,22 +75,6 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
               '${widget.controller.currentViewTitle} (${safeIndex + 1}/${cards.length})',
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
-            actions: [
-              IconButton(
-                tooltip: '切换卡片样式',
-                icon: const Icon(Icons.palette_outlined),
-                onPressed: () {
-                  showModalBottomSheet<void>(
-                    context: context,
-                    isScrollControlled: true,
-                    builder: (context) => ThemePickerSheet(
-                      selectedThemeId: widget.controller.currentThemeId,
-                      onSelectTheme: widget.controller.setTheme,
-                    ),
-                  );
-                },
-              ),
-            ],
           ),
           body: Column(
             children: [

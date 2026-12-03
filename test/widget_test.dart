@@ -3,10 +3,12 @@ import 'package:study_cards_app/models/study_card.dart';
 import 'package:study_cards_app/themes/card_themes.dart';
 
 void main() {
-  test('10 preset card themes are defined with unique IDs', () {
-    expect(CardThemes.presets.length, 10);
-    final ids = CardThemes.presets.map((t) => t.id).toSet();
-    expect(ids.length, 10);
+  test('single default card theme is defined', () {
+    const theme = CardThemes.defaultTheme;
+    expect(theme.id, 'default_porcelain');
+    expect(theme.name, isNotEmpty);
+    expect(theme.borderRadius, greaterThan(0));
+    expect(theme.colorToHex(theme.accentColor), '#3b82f6');
   });
 
   test('StudyCard.parseJsonString parses array with HTML and Chinese keys', () {

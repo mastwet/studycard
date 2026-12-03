@@ -103,7 +103,7 @@ class CategoryDrawer extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    '主题分类',
+                    '分类',
                     style: TextStyle(
                       color: theme.mutedColor,
                       fontSize: 12,

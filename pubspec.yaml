@@ -1,5 +1,5 @@
 name: study_cards_app
-description: A Flutter study flashcard app with JSON import, 10 preset themes, HTML rendering, category drawer, and important/archive workflows.
+description: A Flutter study flashcard app with JSON import, HTML rendering, category drawer, and important/archive workflows.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -21,5 +21,3 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  assets:
-    - assets/sample_cards.json

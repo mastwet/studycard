@@ -1,0 +1,23 @@
+[
+  {
+    "title": "TCP 为什么需要三次握手？",
+    "category": "计算机网络",
+    "isImportant": true,
+    "content": "<p>核心目的：确认<mark>双方收发能力都正常</mark>，并同步初始序列号。</p><ol><li>客户端发 <code>SYN</code>：我能发，你能收吗？</li><li>服务端回 <code>SYN + ACK</code>：我能收，也能发。</li><li>客户端回 <code>ACK</code>：确认你能发。</li></ol><blockquote>两次握手不够：服务端无法确认客户端已收到自己的 SYN，也排除不了历史重复连接。</blockquote>"
+  },
+  {
+    "title": "OSI 七层与 TCP/IP 四层如何对应？",
+    "category": "计算机网络",
+    "content": "<table><thead><tr><th>OSI 七层</th><th>TCP/IP 四层</th><th>典型协议</th></tr></thead><tbody><tr><td>应用层 / 表示层 / 会话层</td><td>应用层</td><td>HTTP、DNS、FTP</td></tr><tr><td>传输层</td><td>传输层</td><td>TCP、UDP</td></tr><tr><td>网络层</td><td>网络层</td><td>IP、ICMP</td></tr><tr><td>数据链路层 / 物理层</td><td>网络接口层</td><td>Ethernet、Wi-Fi</td></tr></tbody></table>"
+  },
+  {
+    "title": "HTTP 401 与 403 有什么区别？",
+    "category": "计算机网络",
+    "content": "<p>两者都表示「不能访问」，但原因不同：</p><ul><li><mark>401 Unauthorized</mark>：没有认证或认证失效，先登录。</li><li><mark>403 Forbidden</mark>：身份已确认，但没有该资源的权限，登录也没用。</li></ul><blockquote>记忆：401 是「你是谁」，403 是「你不配」。</blockquote>"
+  },
+  {
+    "title": "ephemeral",
+    "category": "英语词汇",
+    "content": "ephemeral (adj.) 短暂的、转瞬即逝的\n例句：Fame in the internet age is often ephemeral.\n辨析：比 short-lived 更书面，常修饰 fame、beauty、pleasure。"
+  }
+]

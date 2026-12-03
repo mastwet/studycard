@@ -1,22 +1,42 @@
 # 学习卡片 (Study Cards) - Flutter Android App
 
-一款基于 Flutter 开发的学习卡片 Android 应用，支持 JSON 导入、HTML 富文本渲染、10 套预制卡片主题、左侧分类快速定位、重点置顶窗口与记住归档机制，内置 GitHub Actions 一键云端编译 APK。
+一款基于 Flutter 开发的学习卡片 Android 应用，支持 JSON 导入、HTML 富文本渲染、左侧分类快速定位、重点置顶窗口与记住归档机制，内置 GitHub Actions 一键云端编译 APK。
 
 ## 核心功能
 
 1. **JSON 卡片导入与导出**
    - 支持通过系统文件选择器直接导入本地 `.json` 文件，也支持直接粘贴 JSON 文本导入或手动新建/编辑卡片。
    - 支持数组格式（`[{...}]`）、包装对象（`{"category": "...", "cards": [...]}`）以及单卡对象，并兼容中英文字段名（`title`/`标题`、`content`/`html`/`内容`、`category`/`分类`、`isImportant`/`重点`、`isMastered`/`归档`）。
-2. **10 套预制卡片主题样式**
-   - 极简白瓷、暖纸书签、深夜护眼、森林抹茶、樱花手账、海洋微风、复古牛皮纸、赛博霓虹、薰衣草梦境、落日琥珀。
-   - 右上角点击调色板图标即可实时切换并自动保存。
-3. **HTML 复杂排版渲染**
-   - 基于 `flutter_widget_from_html_core`，支持标题、列表、表格（`<table>`）、代码块（`<pre><code>`）、引用（`<blockquote>`）、高亮（`<mark>`）等 HTML 渲染，且样式自动适配当前主题的亮/暗配色。
-4. **分类管理与左侧菜单快速定位**
-   - 左侧抽屉菜单支持一键切换各主题分类，支持新建分类、长按重命名或删除分类，也支持单张卡片快速更换分类。
-5. **重点机制与记住归档机制**
+2. **HTML 复杂排版渲染**
+   - 基于 `flutter_widget_from_html_core`，支持标题、列表、表格（`<table>`）、代码块（`<pre><code>`）、引用（`<blockquote>`）、高亮（`<mark>`）等 HTML 渲染，样式统一适配默认皮肤配色。
+3. **分类管理与左侧菜单快速定位**
+   - 左侧抽屉菜单支持一键切换各分类，支持新建分类、长按重命名或删除分类，也支持单张卡片快速更换分类。
+4. **重点机制与记住归档机制**
    - **重点窗口（左侧菜单最顶层）**：标星后的卡片集中展示在最顶层的「重点窗口」，并在各自所属分类列表中自动置顶。
    - **记住了 / 归档（左侧菜单最底部）**：点击「记住了」后卡片自动归档到最底部的「已记住 / 归档」区域（支持撤销），随时可点击「重新学习」恢复。
+5. **单一默认皮肤**
+   - 应用只使用一套「极简白瓷」配色，不提供运行时主题切换，卡片配色、代码块、引用、表格样式保持统一。
+
+首次启动时列表为空，点击右下角「导入 / 新建」导入 JSON 或手动创建第一张卡片。
+
+## 用 Skill 批量制作卡片
+
+仓库内附带了 `skills/study-card-authoring/`，用于指导 AI 把教材、笔记、错题整理成符合本应用格式的卡片：
+
+```
+skills/study-card-authoring/
+├── SKILL.md                        # 制作流程、切分粒度、标题与内容写法、自检清单
+└── references/
+    ├── card-format.md              # 完整字段、HTML 支持范围、常见导入失败原因
+    └── example-cards.json          # 可直接导入的示例卡片（仅作文档，不随 App 打包）
+```
+
+按 Agent Skill 规范编写（`SKILL.md` + YAML frontmatter）。若要让它在你常用的工具里自动生效，把整个 `study-card-authoring` 目录复制到对应目录：
+
+- WorkBuddy：`~/.workbuddy/skills/`（用户级）或 `.workbuddy/skills/`（项目级）
+- Claude Code：`~/.claude/skills/` 或 `.claude/skills/`
+
+也可以直接把 `SKILL.md` 的内容贴进对话，让模型按规范输出卡片 JSON。
 
 ## 推送到 GitHub 自动编译 Android APK
 
