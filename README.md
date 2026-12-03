@@ -19,6 +19,25 @@
 
 首次启动时列表为空，点击右下角「导入 / 新建」导入 JSON 或手动创建第一张卡片。
 
+## App 图标
+
+图标源图在 `assets/icon/`，均为 1024×1024：
+
+| 文件 | 用途 |
+| --- | --- |
+| `app_icon.png` | 满版图标（旧版 Android / 通用） |
+| `app_icon_background.png` | 自适应图标背景层 |
+| `app_icon_foreground.png` | 自适应图标前景层（透明底，内容居中） |
+
+改图标时替换这三张图，或改 `tools/generate_app_icon.py` 后重新生成：
+
+```bash
+pip install pillow
+python3 tools/generate_app_icon.py
+```
+
+CI 会在 `flutter pub get` 之后执行 `dart run flutter_launcher_icons`，按 `pubspec.yaml` 里的配置把源图切成各密度资源；本地构建同样需要先执行这一句（仓库不含 `android/` 目录，需先生成 Android 工程）。
+
 ## 用 Skill 批量制作卡片
 
 仓库内附带了 `skills/study-card-authoring/`，用于指导 AI 把教材、笔记、错题整理成符合本应用格式的卡片：
